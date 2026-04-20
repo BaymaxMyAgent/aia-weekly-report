@@ -3,80 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS Weekly KPI Report — Week of Apr 6–12, 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<title>ATS Weekly KPI Report — Apr 13–19, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: linear-gradient(180deg, #f0e0cc 0%, #ebd4ba 40%, #f0dece 100%);
-    font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 28px 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 24px 16px 48px;
   }
+  .container { max-width: 480px; margin: 0 auto; }
 
-  .page {
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  /* ── Logo header ── */
-  .logo-bar {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding-left: 4px;
-    margin-bottom: -4px;
-  }
-  .logo-icon {
-    width: 40px;
-    height: 40px;
-    display: block;
-  }
-  .logo-name {
+  /* Wordmark */
+  .wordmark {
     font-family: 'DM Sans', sans-serif;
     font-size: 22px;
     font-weight: 500;
-    color: #1a1209;
     letter-spacing: -0.02em;
+    color: #1a1209;
+    padding-left: 4px;
+    margin-bottom: -4px;
   }
 
-  /* ── Hero header card ── */
+  /* Hero */
   .hero {
-    background: linear-gradient(145deg, #1a1209 0%, #0d0905 60%, #000000 100%);
     border-radius: 18px;
-    padding: 24px 24px 22px;
+    padding: 28px 24px 24px;
     position: relative;
     overflow: hidden;
+    background: linear-gradient(145deg, #1a1209 0%, #0d0905 60%, #000000 100%);
+    margin-bottom: 14px;
   }
   .hero::before {
     content: '';
     position: absolute;
     top: -40px; right: -40px;
     width: 260px; height: 260px;
-    background: radial-gradient(circle, rgba(232,96,26,0.55) 0%, rgba(200,60,10,0.20) 45%, transparent 70%);
     border-radius: 50%;
-  }
-  .hero-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(255,220,160,0.85);
-    margin-bottom: 6px;
+    background: radial-gradient(circle, rgba(232,96,26,0.55) 0%, rgba(200,60,10,0.20) 50%, transparent 70%);
+    pointer-events: none;
   }
   .hero-title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 34px;
-    color: #fff;
-    line-height: 1;
+    color: #ffffff;
     letter-spacing: 0.05em;
+    line-height: 1.1;
+    position: relative;
   }
   .hero-date {
     font-family: 'DM Sans', sans-serif;
@@ -84,375 +58,338 @@
     font-weight: 400;
     color: rgba(255,235,200,0.9);
     margin-top: 6px;
-    letter-spacing: 0.01em;
+    position: relative;
   }
 
-  /* ── Cards ── */
+  /* Cards */
   .card {
     background: #ffffff;
-    border: 1px solid #e8d8c8;
     border-radius: 16px;
-    overflow: hidden;
+    border: 1px solid #e8d8c8;
     box-shadow: 0 2px 16px rgba(140,70,10,0.10);
+    padding: 20px 20px 18px;
+    margin-bottom: 14px;
   }
   .card-title {
+    font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.10em;
     text-transform: uppercase;
+    letter-spacing: 0.10em;
     color: #a0835e;
-    padding: 14px 18px 11px;
-    border-bottom: 1px solid #f5ede5;
+    margin-bottom: 16px;
   }
 
-  /* ── Metric rows ── */
-  .metric-list { padding: 2px 0; }
+  /* Metric row */
   .metric-row {
     display: flex;
     align-items: center;
-    padding: 12px 18px;
-    border-bottom: 1px solid #faf4ef;
-    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 14px;
   }
-  .metric-row:last-child { border-bottom: none; }
+  .metric-row:last-child { margin-bottom: 0; }
   .metric-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 15.5px;
-    color: #3a2a1a;
-    flex: 1;
     font-weight: 500;
+    color: #3a2a1a;
   }
-  .metric-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    min-width: 140px;
-  }
+  .metric-right { text-align: right; min-width: 140px; }
   .metric-value {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 38px;
-    letter-spacing: 0.03em;
     line-height: 1;
   }
-  .metric-value.on   { color: #c04a0e; }
-  .metric-value.off  { color: #b0300a; opacity: 0.7; }
-  .metric-value.over { color: #c04a0e; }
-
+  .metric-value.on-goal { color: #e8601a; }
+  .metric-value.under-goal { color: rgba(176,48,10,0.70); }
+  .metric-goal {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: #b09070;
+    margin-top: 2px;
+  }
   .progress-bar-wrap {
-    width: 140px;
     height: 5px;
+    width: 140px;
     background: #f0e8df;
-    border-radius: 2px;
+    border-radius: 3px;
+    margin: 4px 0 2px auto;
     overflow: hidden;
   }
   .progress-bar-fill {
     height: 100%;
-    border-radius: 2px;
+    border-radius: 3px;
   }
-  .progress-bar-fill.on   { background: linear-gradient(90deg, #f5a623, #e8601a); }
-  .progress-bar-fill.off  { background: #d4956a; }
-  .progress-bar-fill.over { background: linear-gradient(90deg, #f5c842, #e8601a); }
+  .fill-over { background: linear-gradient(90deg, #f5c842, #e8601a); }
+  .fill-under { background: #d4956a; }
 
-  .goal-label {
-    font-size: 16px;
-    color: #b09070;
-    text-align: right;
-  }
-
-  /* ── Activity grid ── */
+  /* Activity grid */
   .activity-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: #f0e8df;
+    border: 1px solid #f0e8df;
+    border-radius: 12px;
+    overflow: hidden;
   }
   .activity-cell {
     background: #fdf8f4;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    padding: 14px 16px;
+    border-right: 1px solid #f0e8df;
+    border-bottom: 1px solid #f0e8df;
   }
-  .activity-label {
+  .activity-cell:nth-child(2n) { border-right: none; }
+  .activity-cell:nth-child(3),
+  .activity-cell:nth-child(4) { border-bottom: none; }
+  .activity-cell-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.08em;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: #a0835e;
+    margin-bottom: 4px;
   }
-  .activity-value {
+  .activity-cell-value {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 48px;
     color: #1a1209;
     line-height: 1;
-    letter-spacing: 0.02em;
   }
-  .activity-goal {
+  .activity-cell-goal {
+    font-family: 'DM Sans', sans-serif;
     font-size: 16px;
     color: #b09070;
+    margin-top: 2px;
   }
 
-  /* ── Funnel table ── */
-  .funnel-table { width: 100%; border-collapse: collapse; }
-  .funnel-table tr { border-bottom: 1px solid #faf4ef; }
-  .funnel-table tr:last-child { border-bottom: none; }
-  .funnel-table td {
-    padding: 11px 18px;
-    font-size: 15px;
-    color: #3a2a1a;
-  }
-  .funnel-table td:first-child { font-weight: 500; }
-  .funnel-table td:last-child {
-    text-align: right;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    color: #1a1209;
-    letter-spacing: 0.03em;
-  }
-  .funnel-rev-row td {
-    background: #fff3e0;
-    color: #b84a08 !important;
-    font-weight: 700;
-  }
-  .funnel-rev-row td:last-child {
-    color: #b84a08 !important;
-    font-size: 26px;
-  }
-
-  /* ── Lead Types expandable ── */
-  .lt-row { border-bottom: 1px solid #faf4ef; }
-  .lt-row:last-child { border-bottom: none; }
-
-  /* Column header row */
-  .lt-col-headers {
+  /* Lead Types tile */
+  .lt-header {
     display: grid;
-    grid-template-columns: 1fr 64px 72px;
-    padding: 6px 18px 4px;
+    grid-template-columns: 1fr 72px 80px;
+    gap: 8px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #f0e8df;
+    margin-bottom: 4px;
   }
-  .lt-col-header {
+  .lt-col-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.10em;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: #a0835e;
     text-align: right;
   }
-  .lt-col-header:first-child { text-align: left; }
-
-  .lt-header {
+  .lt-col-label:first-child { text-align: left; }
+  .lt-row {
     display: grid;
-    grid-template-columns: 1fr 64px 72px;
+    grid-template-columns: 1fr 72px 80px;
+    gap: 8px;
     align-items: center;
-    padding: 12px 18px;
-    cursor: pointer;
-    user-select: none;
+    padding: 10px 0 6px;
+    border-bottom: 1px solid #f5ede5;
   }
-  .lt-header:active { background: #fdf8f4; }
-  .lt-left { display: flex; flex-direction: column; gap: 3px; }
+  .lt-row:last-of-type { border-bottom: none; }
   .lt-name {
+    font-family: 'DM Sans', sans-serif;
     font-size: 15px;
     font-weight: 500;
     color: #3a2a1a;
   }
   .lt-toggle {
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     color: #e8601a;
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    gap: 3px;
+    cursor: pointer;
+    margin-top: 3px;
+    user-select: none;
   }
-  .lt-toggle .arrow {
-    display: inline-block;
-    transition: transform 0.2s ease;
-    font-style: normal;
-  }
-  .lt-row.open .lt-toggle .arrow { transform: rotate(90deg); }
+  .lt-toggle-arrow { display: inline-block; transition: transform 0.2s; }
+  .lt-toggle-arrow.open { transform: rotate(90deg); }
   .lt-qty {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 22px;
     color: #1a1209;
-    letter-spacing: 0.03em;
     text-align: right;
+    line-height: 1;
   }
   .lt-dpl {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 22px;
     color: #1a1209;
-    letter-spacing: 0.03em;
     text-align: right;
+    line-height: 1;
   }
-  .lt-detail {
+  .lt-expand {
     display: none;
     background: #fdf8f4;
     border-top: 1px solid #f0e8df;
-    padding: 4px 0 6px;
+    padding: 8px 0 4px;
+    margin-bottom: 6px;
   }
-  .lt-row.open .lt-detail { display: block; }
-  .lt-detail-grid {
-    display: flex;
-    flex-direction: column;
-  }
-  .lt-detail-item {
+  .lt-expand.visible { display: block; }
+  .lt-alloc-row {
     display: grid;
-    grid-template-columns: 1fr 64px 72px;
-    align-items: center;
-    padding: 7px 18px 7px 28px;
+    grid-template-columns: 1fr 72px 80px;
+    gap: 8px;
+    padding: 5px 8px;
     border-bottom: 1px solid #f5ede5;
   }
-  .lt-detail-item:last-child { border-bottom: none; }
-  .lt-detail-label {
+  .lt-alloc-row:last-child { border-bottom: none; }
+  .lt-alloc-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #a0835e;
   }
-  .lt-detail-val {
+  .lt-alloc-qty {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 18px;
     color: #1a1209;
-    letter-spacing: 0.03em;
     text-align: right;
   }
-  .lt-detail-dpl {
+  .lt-alloc-dpl {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 18px;
     color: #1a1209;
-    letter-spacing: 0.03em;
     text-align: right;
   }
   .lt-total-row {
-    background: #fff3e0;
     display: grid;
-    grid-template-columns: 1fr 64px 72px;
+    grid-template-columns: 1fr 72px 80px;
+    gap: 8px;
     align-items: center;
-    padding: 12px 18px;
-    border-top: 1px solid #f0e8df;
+    background: #fff3e0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
   }
   .lt-total-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 15px;
     font-weight: 700;
     color: #b84a08;
   }
-  .lt-total-val {
+  .lt-total-qty {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 26px;
     color: #b84a08;
-    letter-spacing: 0.03em;
     text-align: right;
   }
 
-  /* ── Leaderboard ── */
-  .lb-list { padding: 4px 0; }
+  /* Leaderboard */
   .lb-row {
     display: flex;
     align-items: center;
-    padding: 13px 18px;
     gap: 14px;
-    border-bottom: 1px solid #faf4ef;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0e8df;
   }
   .lb-row:last-child { border-bottom: none; }
   .lb-rank {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 30px;
-    line-height: 1;
-    width: 28px;
+    min-width: 28px;
     text-align: center;
-    flex-shrink: 0;
+    line-height: 1;
   }
-  .lb-rank.gold   { color: #c9921a; }
-  .lb-rank.silver { color: #8a8f9a; }
-  .lb-rank.bronze { color: #a0673a; }
+  .rank-gold   { color: #c9921a; }
+  .rank-silver { color: #8a8f9a; }
+  .rank-bronze { color: #a0673a; }
   .lb-info { flex: 1; }
   .lb-name {
+    font-family: 'DM Sans', sans-serif;
     font-size: 16px;
     font-weight: 600;
     color: #1a1209;
   }
   .lb-dpl {
+    font-family: 'DM Sans', sans-serif;
     font-size: 13.5px;
     color: #a0835e;
-    margin-top: 1px;
+    margin-top: 2px;
   }
+  .lb-rev-wrap { text-align: right; }
   .lb-rev {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 28px;
     color: #1a1209;
-    letter-spacing: 0.03em;
-    text-align: right;
+    line-height: 1;
   }
-  .lb-sublabel {
+  .lb-rev-label {
+    font-family: 'DM Sans', sans-serif;
     font-size: 13px;
     color: #a0835e;
-    text-align: right;
+    margin-top: 2px;
   }
 
-  /* ── Footer ── */
+  /* Footer */
   .footer {
     text-align: center;
+    font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     color: #b09070;
     letter-spacing: 0.03em;
-    padding-top: 6px;
+    margin-top: 24px;
   }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="container">
 
   <!-- Wordmark -->
-  <div class="logo-bar">
-    <span class="logo-name">AI Advantage</span>
-  </div>  <!-- Hero -->
+  <p class="wordmark">AI Advantage</p>
+
+  <!-- Hero -->
   <div class="hero">
     <div class="hero-title">Amplify AI<br>Weekly KPI Report</div>
-    <div class="hero-date">Week of Apr 6–12, 2026</div>
+    <div class="hero-date">Week of Apr 13–19, 2026</div>
   </div>
 
   <!-- Section 1: Sales Performance -->
   <div class="card">
     <div class="card-title">Sales Performance</div>
-    <div class="metric-list">
 
-      <div class="metric-row">
-        <div class="metric-label">Total Sales</div>
-        <div class="metric-right">
-          <div class="metric-value off">$132,000</div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill off" style="width:48%"></div></div>
-          <div class="goal-label">Goal $273,000 · 48%</div>
-        </div>
+    <!-- Total Sales: $134K / $273K = 49% -->
+    <div class="metric-row">
+      <div class="metric-label">Total Sales</div>
+      <div class="metric-right">
+        <div class="metric-value under-goal">$134,000</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill fill-under" style="width:49%"></div></div>
+        <div class="metric-goal">Goal $273,000</div>
       </div>
+    </div>
 
-      <div class="metric-row">
-        <div class="metric-label">Core Sales</div>
-        <div class="metric-right">
-          <div class="metric-value off">$108,000</div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill off" style="width:43%"></div></div>
-          <div class="goal-label">Goal $252,000 · 43%</div>
-        </div>
+    <!-- Core Sales: $128K / $252K = 51% -->
+    <div class="metric-row">
+      <div class="metric-label">Core Sales</div>
+      <div class="metric-right">
+        <div class="metric-value under-goal">$128,000</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill fill-under" style="width:51%"></div></div>
+        <div class="metric-goal">Goal $252,000</div>
       </div>
+    </div>
 
-      <div class="metric-row">
-        <div class="metric-label">Alumni Sales</div>
-        <div class="metric-right">
-          <div class="metric-value over">$24,000</div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill over" style="width:100%"></div></div>
-          <div class="goal-label">Goal $21,000 · 114% ✓</div>
-        </div>
+    <!-- Alumni Sales: $6K / $21K = 29% -->
+    <div class="metric-row">
+      <div class="metric-label">Alumni Sales</div>
+      <div class="metric-right">
+        <div class="metric-value under-goal">$6,000</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill fill-under" style="width:29%"></div></div>
+        <div class="metric-goal">Goal $21,000</div>
       </div>
+    </div>
 
-      <div class="metric-row">
-        <div class="metric-label">DPL 6-Wk Avg</div>
-        <div class="metric-right">
-          <div class="metric-value over">$414</div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill over" style="width:100%"></div></div>
-          <div class="goal-label">Goal $400 · 104% ✓</div>
-        </div>
+    <!-- DPL 6-Wk Avg: $326 / $400 = 82% -->
+    <div class="metric-row">
+      <div class="metric-label">DPL 6-Wk Avg</div>
+      <div class="metric-right">
+        <div class="metric-value under-goal">$326</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill fill-under" style="width:82%"></div></div>
+        <div class="metric-goal">Goal $400</div>
       </div>
-
     </div>
   </div>
 
@@ -461,24 +398,24 @@
     <div class="card-title">Floor Activity</div>
     <div class="activity-grid">
       <div class="activity-cell">
-        <div class="activity-label">Leads Allocated</div>
-        <div class="activity-value">477</div>
-        <div class="activity-goal">Goal: 630</div>
+        <div class="activity-cell-label">Leads Allocated</div>
+        <div class="activity-cell-value">710</div>
+        <div class="activity-cell-goal">Goal 630</div>
       </div>
       <div class="activity-cell">
-        <div class="activity-label">Leads / Rep</div>
-        <div class="activity-value">25</div>
-        <div class="activity-goal">Goal: 35</div>
+        <div class="activity-cell-label">Leads / Rep</div>
+        <div class="activity-cell-value">27</div>
+        <div class="activity-cell-goal">Goal 35</div>
       </div>
       <div class="activity-cell">
-        <div class="activity-label">Active Reps</div>
-        <div class="activity-value">19</div>
-        <div class="activity-goal">Goal: 18</div>
+        <div class="activity-cell-label">Active Reps</div>
+        <div class="activity-cell-value">26</div>
+        <div class="activity-cell-goal">Goal 18</div>
       </div>
       <div class="activity-cell">
-        <div class="activity-label">Conv Rate</div>
-        <div class="activity-value">2.5%</div>
-        <div class="activity-goal">Floor avg</div>
+        <div class="activity-cell-label">Conv Rate</div>
+        <div class="activity-cell-value">1.8%</div>
+        <div class="activity-cell-goal">&nbsp;</div>
       </div>
     </div>
   </div>
@@ -488,210 +425,188 @@
     <div class="card-title">Lead Types</div>
 
     <!-- Column headers -->
-    <div class="lt-col-headers">
-      <div class="lt-col-header"></div>
-      <div class="lt-col-header">QTY</div>
-      <div class="lt-col-header">DPL 6WK</div>
+    <div class="lt-header">
+      <div class="lt-col-label"></div>
+      <div class="lt-col-label">QTY</div>
+      <div class="lt-col-label">DPL 6WK</div>
     </div>
 
     <!-- Bootcamp Buyers -->
-    <div class="lt-row" id="lt-bootcamp">
-      <div class="lt-header" onclick="toggleLT('lt-bootcamp')">
-        <div class="lt-left">
-          <div class="lt-name">Bootcamp Buyers</div>
-          <div class="lt-toggle"><i class="arrow">▶</i> Allocation Types</div>
+    <div class="lt-row">
+      <div>
+        <div class="lt-name">Bootcamp Buyers</div>
+        <div class="lt-toggle" onclick="toggleAlloc('boot')">
+          <span class="lt-toggle-arrow" id="boot-arrow">▶</span> Allocation Types
         </div>
-        <div class="lt-qty">448</div>
-        <div class="lt-dpl">$404</div>
       </div>
-      <div class="lt-detail">
-        <div class="lt-detail-grid">
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">SS</span>
-            <span class="lt-detail-val">65</span>
-            <span class="lt-detail-dpl">$671</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP</span>
-            <span class="lt-detail-val">365</span>
-            <span class="lt-detail-dpl">$252</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP Special</span>
-            <span class="lt-detail-val">15</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">LMA</span>
-            <span class="lt-detail-val">14</span>
-            <span class="lt-detail-dpl">$3,714</span>
-          </div>
-        </div>
+      <div class="lt-qty">657</div>
+      <div class="lt-dpl">$421</div>
+    </div>
+    <div class="lt-expand" id="boot-expand">
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">SS</div>
+        <div class="lt-alloc-qty">414</div>
+        <div class="lt-alloc-dpl">$710</div>
+      </div>
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">DP</div>
+        <div class="lt-alloc-qty">883</div>
+        <div class="lt-alloc-dpl">$258</div>
+      </div>
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">LMA</div>
+        <div class="lt-alloc-qty">5</div>
+        <div class="lt-alloc-dpl">$5,200</div>
       </div>
     </div>
 
     <!-- Black Card Buyers -->
-    <div class="lt-row" id="lt-blackcard">
-      <div class="lt-header" onclick="toggleLT('lt-blackcard')">
-        <div class="lt-left">
-          <div class="lt-name">Black Card Buyers</div>
-          <div class="lt-toggle"><i class="arrow">▶</i> Allocation Types</div>
+    <div class="lt-row">
+      <div>
+        <div class="lt-name">Black Card Buyers</div>
+        <div class="lt-toggle" onclick="toggleAlloc('black')">
+          <span class="lt-toggle-arrow" id="black-arrow">▶</span> Allocation Types
         </div>
-        <div class="lt-qty">10</div>
-        <div class="lt-dpl">$1,062</div>
       </div>
-      <div class="lt-detail">
-        <div class="lt-detail-grid">
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">SS</span>
-            <span class="lt-detail-val">9</span>
-            <span class="lt-detail-dpl">$1,319</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP</span>
-            <span class="lt-detail-val">3</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP Special</span>
-            <span class="lt-detail-val">18</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">LMA</span>
-            <span class="lt-detail-val">1</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-        </div>
+      <div class="lt-qty">28</div>
+      <div class="lt-dpl">$1,286</div>
+    </div>
+    <div class="lt-expand" id="black-expand">
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">SS</div>
+        <div class="lt-alloc-qty">84</div>
+        <div class="lt-alloc-dpl">$1,286</div>
       </div>
     </div>
 
     <!-- AIA Club Members -->
-    <div class="lt-row" id="lt-aia">
-      <div class="lt-header" onclick="toggleLT('lt-aia')">
-        <div class="lt-left">
-          <div class="lt-name">AIA Club Members ($333)</div>
-          <div class="lt-toggle"><i class="arrow">▶</i> Allocation Types</div>
-        </div>
-        <div class="lt-qty">10</div>
-        <div class="lt-dpl">$833</div>
-      </div>
-      <div class="lt-detail">
-        <div class="lt-detail-grid">
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">SS</span>
-            <span class="lt-detail-val">8</span>
-            <span class="lt-detail-dpl">$864</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP</span>
-            <span class="lt-detail-val">1</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">DP Special</span>
-            <span class="lt-detail-val">1</span>
-            <span class="lt-detail-dpl">$0</span>
-          </div>
-          <div class="lt-detail-item">
-            <span class="lt-detail-label">LMA</span>
-            <span class="lt-detail-val">0</span>
-            <span class="lt-detail-dpl">—</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Other -->
     <div class="lt-row">
-      <div class="lt-header" style="cursor:default;">
-        <div class="lt-left">
-          <div class="lt-name">Other / Untracked</div>
+      <div>
+        <div class="lt-name">AIA Club Members ($333)</div>
+        <div class="lt-toggle" onclick="toggleAlloc('aia')">
+          <span class="lt-toggle-arrow" id="aia-arrow">▶</span> Allocation Types
         </div>
-        <div class="lt-qty">9</div>
-        <div class="lt-dpl">—</div>
+      </div>
+      <div class="lt-qty">17</div>
+      <div class="lt-dpl">$853</div>
+    </div>
+    <div class="lt-expand" id="aia-expand">
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">SS</div>
+        <div class="lt-alloc-qty">74</div>
+        <div class="lt-alloc-dpl">$865</div>
+      </div>
+      <div class="lt-alloc-row">
+        <div class="lt-alloc-label">LMA</div>
+        <div class="lt-alloc-qty">1</div>
+        <div class="lt-alloc-dpl">$0</div>
       </div>
     </div>
 
-    <!-- Total -->
+    <!-- Other / Untracked -->
+    <div class="lt-row" style="border-bottom:none;">
+      <div class="lt-name" style="color:#a0835e;">Other / Untracked</div>
+      <div class="lt-qty" style="color:#a0835e;">8</div>
+      <div class="lt-dpl" style="color:#a0835e;">—</div>
+    </div>
+
+    <!-- Total row -->
     <div class="lt-total-row">
       <div class="lt-total-label">Total Allocated</div>
-      <div class="lt-total-val">477</div>
+      <div class="lt-total-qty">710</div>
       <div></div>
     </div>
   </div>
 
-  <script>
-    function toggleLT(id) {
-      const row = document.getElementById(id);
-      row.classList.toggle('open');
-    }
-  </script>
-
   <!-- Section 4: Top Performers This Week -->
   <div class="card">
     <div class="card-title">Top Performers — This Week</div>
-    <div class="lb-list">
-      <div class="lb-row">
-        <div class="lb-rank gold">1</div>
-        <div class="lb-info">
-          <div class="lb-name">James Payne</div>
-          <div class="lb-dpl">DPL $1,667</div>
-        </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-gold">1</div>
+      <div class="lb-info">
+        <div class="lb-name">Paul Wojcicki</div>
+        <div class="lb-dpl">$488 DPL</div>
+      </div>
+      <div class="lb-rev-wrap">
         <div class="lb-rev">$20,000</div>
       </div>
-      <div class="lb-row">
-        <div class="lb-rank silver">2</div>
-        <div class="lb-info">
-          <div class="lb-name">McKay Wise</div>
-          <div class="lb-dpl">DPL $941</div>
-        </div>
-        <div class="lb-rev">$16,000</div>
+    </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-silver">2</div>
+      <div class="lb-info">
+        <div class="lb-name">Gideon Reynolds</div>
+        <div class="lb-dpl">$467 DPL</div>
       </div>
-      <div class="lb-row">
-        <div class="lb-rank bronze">3</div>
-        <div class="lb-info">
-          <div class="lb-name">Dillon Smock</div>
-          <div class="lb-dpl">DPL $1,333</div>
-        </div>
+      <div class="lb-rev-wrap">
+        <div class="lb-rev">$14,000</div>
+      </div>
+    </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-bronze">3</div>
+      <div class="lb-info">
+        <div class="lb-name">Grant Phillips</div>
+        <div class="lb-dpl">$375 DPL</div>
+      </div>
+      <div class="lb-rev-wrap">
         <div class="lb-rev">$12,000</div>
       </div>
     </div>
   </div>
 
-  <!-- Section 5: Top Performers 6-Week Average -->
+  <!-- Section 5: Top Performers 6-Week Avg -->
   <div class="card">
     <div class="card-title">Top Performers — 6-Week Average</div>
-    <div class="lb-list">
-      <div class="lb-row">
-        <div class="lb-rank gold">1</div>
-        <div class="lb-info"><div class="lb-name">Luke Burtt</div></div>
-        <div>
-          <div class="lb-rev">$19,667</div>
-          <div class="lb-sublabel">per week</div>
-        </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-gold">1</div>
+      <div class="lb-info">
+        <div class="lb-name">Luke Burtt</div>
       </div>
-      <div class="lb-row">
-        <div class="lb-rank silver">2</div>
-        <div class="lb-info"><div class="lb-name">Dillon Smock</div></div>
-        <div>
-          <div class="lb-rev">$18,667</div>
-          <div class="lb-sublabel">per week</div>
-        </div>
+      <div class="lb-rev-wrap">
+        <div class="lb-rev">$17,000</div>
+        <div class="lb-rev-label">per week</div>
       </div>
-      <div class="lb-row">
-        <div class="lb-rank bronze">3</div>
-        <div class="lb-info"><div class="lb-name">James Payne</div></div>
-        <div>
-          <div class="lb-rev">$18,000</div>
-          <div class="lb-sublabel">per week</div>
-        </div>
+    </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-silver">2</div>
+      <div class="lb-info">
+        <div class="lb-name">James Payne</div>
+      </div>
+      <div class="lb-rev-wrap">
+        <div class="lb-rev">$14,333</div>
+        <div class="lb-rev-label">per week</div>
+      </div>
+    </div>
+
+    <div class="lb-row">
+      <div class="lb-rank rank-bronze">3</div>
+      <div class="lb-info">
+        <div class="lb-name">Jose Barron</div>
+      </div>
+      <div class="lb-rev-wrap">
+        <div class="lb-rev">$14,333</div>
+        <div class="lb-rev-label">per week</div>
       </div>
     </div>
   </div>
 
-  <div class="footer">Generated by Claude &middot; AI Advantage Coaching CRM &middot; Week of Apr 6–12, 2026</div>
+  <!-- Footer -->
+  <div class="footer">Generated by Claude &middot; AI Advantage Coaching CRM &middot; Week of Apr 13–19, 2026</div>
 
 </div>
+
+<script>
+function toggleAlloc(key) {
+  const expand = document.getElementById(key + '-expand');
+  const arrow = document.getElementById(key + '-arrow');
+  const isOpen = expand.classList.contains('visible');
+  expand.classList.toggle('visible', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+</script>
 </body>
 </html>
